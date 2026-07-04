@@ -1,0 +1,20 @@
+{
+  "name": "business-analyst-po",
+  "version": "1.0.0",
+  "description": "Planning nucleus — requirements, user stories, backlog grooming",
+  "url": "http://localhost:3344/v1/tasks",
+  "category": "Planning",
+  "capabilities": ["submit_task", "requirements", "user_stories"],
+  "agent_spec": "contracts/agents/business-analyst-po.agent_spec.yaml",
+  "tools_contract": "contracts/tools/tools.contract.yaml",
+  "security_contract": "contracts/security/security.contract.yaml",
+  "authentication": "none",
+  "protocols": ["mcp", "a2a", "http"],
+  "skills": [
+    {
+      "id": "requirements_analysis",
+      "name": "Requirements Analysis",
+      "description": "Break down product requirements and acceptance criteria"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# RAG index manifest — index these paths for agent context
+
+sources:
+  - AGENTS.md
+  - CLAUDE.md
+  - docs/schema-conventions.md
+  - .specs/STATE.md
+  - contracts/agents/*.agent_spec.yaml
+  - contracts/tools/tools.contract.yaml
+  - contracts/security/security.contract.yaml
+  - src/http/AGENTS.md
+  - src/use-cases/AGENTS.md
+  - src/database/AGENTS.md
+  - src/common/AGENTS.md
+  - test/bdd/features/*.feature
+
+exclude:
+  - node_modules/**
+  - dist/**
+  - drizzle/migrations/**
+
+chunk_strategy: by_file
+max_tokens_per_chunk: 4000
+
+agents:
+  finance-orchestrator-agent:
+    priority_sources:
+      - contracts/agents/orchestrator.agent_spec.yaml
+      - agents/a2a/protocol.yaml
+  finance-accounts-agent:
+    priority_sources:
+      - contracts/agents/accounts.agent_spec.yaml
+      - docs/schema-conventions.md
+  finance-health-agent:
+    priority_sources:
+      - contracts/agents/health.agent_spec.yaml

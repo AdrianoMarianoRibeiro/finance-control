@@ -1,0 +1,19 @@
+{
+  "name": "finance-health-agent",
+  "version": "1.0.0",
+  "description": "Infrastructure agent — API and database health probes",
+  "url": "http://localhost:3344/v1/health",
+  "capabilities": ["health_check"],
+  "agent_spec": "contracts/agents/health.agent_spec.yaml",
+  "tools_contract": "contracts/tools/tools.contract.yaml",
+  "security_contract": "contracts/security/security.contract.yaml",
+  "authentication": "none",
+  "protocols": ["mcp", "a2a", "http"],
+  "skills": [
+    {
+      "id": "health_check",
+      "name": "Health Check",
+      "description": "Verifies API and PostgreSQL connectivity"
+    }
+  ]
+}

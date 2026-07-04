@@ -1,0 +1,30 @@
+module: software-architect
+version: "1.0"
+description: Planning nucleus — system design, architecture decisions, ADRs
+
+bounded_context: tasks
+
+category: Planning
+
+may_touch:
+  - agents/orchestration/nodes/nucleus.nodes.ts
+  - agents/orchestration/classify-task.ts
+  - contracts/agents/software-architect.agent_spec.yaml
+  - agents/cards/software-architect.card.json
+
+may_not_touch:
+  - src/database/schema/**
+
+tools:
+  - name: submit_task
+    maps_to: SubmitTaskUseCase.execute
+    http: POST /v1/tasks
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: software_architect
+  card: agents/cards/software-architect.card.json
+
+security:
+  inherits: contracts/security/security.contract.yaml

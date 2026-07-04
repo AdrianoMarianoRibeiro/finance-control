@@ -1,0 +1,20 @@
+{
+  "name": "backend-developer",
+  "version": "1.0.0",
+  "description": "Engineering nucleus — API, database, server-side implementation",
+  "url": "http://localhost:3344/v1/tasks",
+  "category": "Engineering",
+  "capabilities": ["submit_task", "api", "finances_crud"],
+  "agent_spec": "contracts/agents/backend-developer.agent_spec.yaml",
+  "tools_contract": "contracts/tools/tools.contract.yaml",
+  "security_contract": "contracts/security/security.contract.yaml",
+  "authentication": "none",
+  "protocols": ["mcp", "a2a", "http"],
+  "skills": [
+    {
+      "id": "api_development",
+      "name": "API Development",
+      "description": "Implement REST endpoints and database layers"
+    }
+  ]
+}

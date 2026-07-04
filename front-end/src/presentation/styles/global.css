@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gent-sidebar: #2a3f54;
+  --color-gent-sidebar-hover: #43586b;
+  --color-gent-teal: #1abb9c;
+  --color-gent-teal-dark: #169f85;
+  --color-gent-bg: #f7f7f7;
+  --color-gent-border: #e6e9ed;
+  --color-gent-muted: #73879c;
+  --color-gent-heading: #34495e;
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-gent-bg text-gent-heading antialiased;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 0.3s ease-out;
+}

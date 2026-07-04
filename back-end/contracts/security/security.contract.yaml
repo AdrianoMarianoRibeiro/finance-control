@@ -1,0 +1,41 @@
+version: "1.0"
+name: finance-control-security-contract
+
+forbidden_in_logs:
+  - password
+  - token
+  - secret
+  - authorization
+  - balance
+
+http:
+  require_https_in_production: true
+  max_body_size_mb: 1
+
+data:
+  no_pii_in_error_responses: true
+  sanitize_fields:
+    - balance
+  never_expose_columns:
+    - id
+
+agent_guardrails:
+  - never_disable_tests_to_pass
+  - never_commit_secrets
+  - never_skip_migrations_in_production
+  - one_atomic_commit_per_task
+  - never_expose_bigint_id_in_api
+  - always_filter_soft_delete_on_lists
+  - max_use_case_lines: 150
+  - read_agent_spec_before_editing_domain
+
+architecture:
+  pattern: clean_architecture
+  layers:
+    - src/http
+    - src/use-cases
+    - src/database
+    - src/common
+  composition_roots:
+    - src/http/http.module.ts
+    - src/database/database.module.ts

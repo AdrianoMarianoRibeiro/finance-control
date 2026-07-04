@@ -1,0 +1,31 @@
+module: business-analyst-po
+version: "1.0"
+description: Planning nucleus — requirements, user stories, backlog grooming
+
+bounded_context: tasks
+
+category: Planning
+
+may_touch:
+  - agents/orchestration/nodes/nucleus.nodes.ts
+  - agents/orchestration/classify-task.ts
+  - contracts/agents/business-analyst-po.agent_spec.yaml
+  - agents/cards/business-analyst-po.card.json
+
+may_not_touch:
+  - src/database/schema/**
+  - src/http/controllers/v1/finances/**
+
+tools:
+  - name: submit_task
+    maps_to: SubmitTaskUseCase.execute
+    http: POST /v1/tasks
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: business_analyst_po
+  card: agents/cards/business-analyst-po.card.json
+
+security:
+  inherits: contracts/security/security.contract.yaml

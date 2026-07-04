@@ -1,0 +1,20 @@
+{
+  "name": "ux-ui-designer",
+  "version": "1.0.0",
+  "description": "Experience nucleus — UI/UX design, wireframes, prototypes",
+  "url": "http://localhost:3344/v1/tasks",
+  "category": "Experience",
+  "capabilities": ["submit_task", "ui_design", "ux_research"],
+  "agent_spec": "contracts/agents/ux-ui-designer.agent_spec.yaml",
+  "tools_contract": "contracts/tools/tools.contract.yaml",
+  "security_contract": "contracts/security/security.contract.yaml",
+  "authentication": "none",
+  "protocols": ["mcp", "a2a", "http"],
+  "skills": [
+    {
+      "id": "ui_design",
+      "name": "UI Design",
+      "description": "Create wireframes, mockups, and design systems"
+    }
+  ]
+}

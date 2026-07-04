@@ -1,0 +1,60 @@
+module: finances
+version: "1.0"
+description: Agent contract for finances domain — bills, payments, recurring entries
+
+bounded_context: finances
+
+may_touch:
+  - src/use-cases/v1/finances/**
+  - src/http/controllers/v1/finances/**
+  - src/database/repositories/finances.repository.ts
+  - src/database/repositories/drizzle/finances.drizzle.repository.ts
+  - src/database/schema/finances.ts
+  - src/use-cases/mappers/v1/finance.mapper.ts
+  - contracts/openapi/finances.yaml
+  - drizzle/migrations/0001_add_finances.sql
+
+may_not_touch:
+  - src/use-cases/v1/health/**
+  - src/http/controllers/v1/health/**
+
+tools:
+  - name: list_finances
+    maps_to: ListFinancesUseCase.execute
+    http: GET /v1/finances
+  - name: create_finance
+    maps_to: CreateFinanceUseCase.execute
+    http: POST /v1/finances
+  - name: get_finance
+    maps_to: GetFinanceUseCase.execute
+    http: GET /v1/finances/:id
+  - name: update_finance
+    maps_to: UpdateFinanceUseCase.execute
+    http: PATCH /v1/finances/:id
+  - name: delete_finance
+    maps_to: DeleteFinanceUseCase.execute
+    http: DELETE /v1/finances/:id
+  - name: mark_finance_paid
+    maps_to: MarkFinancePaidUseCase.execute
+    http: PATCH /v1/finances/:id/paid
+  - name: mark_finance_unpaid
+    maps_to: MarkFinanceUnpaidUseCase.execute
+    http: PATCH /v1/finances/:id/unpaid
+
+security:
+  inherits: contracts/security/security.contract.yaml
+  rules:
+    - no_balance_in_logs
+    - no_raw_sql_outside_repository
+    - never_expose_bigint_id
+    - soft_delete_filter_on_lists
+
+schema:
+  conventions: docs/schema-conventions.md
+  helpers: src/database/schema/columns.ts
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: backend_developer
+  card: agents/cards/backend-developer.card.json

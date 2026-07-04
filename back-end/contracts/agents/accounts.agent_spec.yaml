@@ -1,0 +1,46 @@
+module: accounts
+version: "1.0"
+description: Agent contract for financial accounts domain
+
+bounded_context: accounts
+
+may_touch:
+  - src/use-cases/v1/accounts/**
+  - src/http/controllers/v1/accounts/**
+  - src/database/repositories/accounts.repository.ts
+  - src/database/repositories/drizzle/accounts.drizzle.repository.ts
+  - src/database/schema/accounts.ts
+  - src/use-cases/mappers/v1/account-summary.mapper.ts
+  - contracts/openapi/accounts.yaml
+  - test/bdd/features/list-accounts.feature
+
+may_not_touch:
+  - src/use-cases/v1/health/**
+  - src/http/controllers/v1/health/**
+  - src/common/auth/**
+
+tools:
+  - name: list_accounts
+    maps_to: ListAccountsUseCase.execute
+    http: GET /v1/accounts
+
+acceptance:
+  - test/bdd/features/list-accounts.feature
+
+security:
+  inherits: contracts/security/security.contract.yaml
+  rules:
+    - no_balance_in_logs
+    - no_raw_sql_outside_repository
+    - never_expose_bigint_id
+    - soft_delete_filter_on_lists
+
+schema:
+  conventions: docs/schema-conventions.md
+  helpers: src/database/schema/columns.ts
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: accounts_agent
+  card: agents/cards/finance-accounts.card.json

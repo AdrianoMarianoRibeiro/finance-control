@@ -1,0 +1,18 @@
+{
+  "name": "finance-control",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finance Control monorepo — back-end (NestJS) + front-end (React)",
+  "scripts": {
+    "dev:back": "pnpm --filter @finance-control/back-end start:dev",
+    "dev:front": "pnpm --filter @finance-control/front-end dev",
+    "build:back": "pnpm --filter @finance-control/back-end build",
+    "build:front": "pnpm --filter @finance-control/front-end build",
+    "test:back": "pnpm --filter @finance-control/back-end test",
+    "test:front": "pnpm --filter @finance-control/front-end test",
+    "check": "pnpm --filter @finance-control/back-end check",
+    "db:migrate": "pnpm --filter @finance-control/back-end db:migrate",
+    "db:seed": "pnpm --filter @finance-control/back-end db:seed",
+    "harness": "pnpm --filter @finance-control/back-end harness"
+  }
+}

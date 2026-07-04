@@ -1,0 +1,31 @@
+module: qa-engineer
+version: "1.0"
+description: Quality nucleus — testing, BDD, regression, bug verification
+
+bounded_context: tasks
+
+category: Quality
+
+may_touch:
+  - agents/orchestration/nodes/nucleus.nodes.ts
+  - agents/orchestration/classify-task.ts
+  - test/bdd/**
+  - contracts/agents/qa-engineer.agent_spec.yaml
+  - agents/cards/qa-engineer.card.json
+
+may_not_touch:
+  - src/database/schema/**
+
+tools:
+  - name: submit_task
+    maps_to: SubmitTaskUseCase.execute
+    http: POST /v1/tasks
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: qa_engineer
+  card: agents/cards/qa-engineer.card.json
+
+security:
+  inherits: contracts/security/security.contract.yaml

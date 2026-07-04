@@ -1,0 +1,30 @@
+module: ux-ui-designer
+version: "1.0"
+description: Experience nucleus — UI/UX design, wireframes, prototypes
+
+bounded_context: tasks
+
+category: Experience
+
+may_touch:
+  - agents/orchestration/nodes/nucleus.nodes.ts
+  - agents/orchestration/classify-task.ts
+  - contracts/agents/ux-ui-designer.agent_spec.yaml
+  - agents/cards/ux-ui-designer.card.json
+
+may_not_touch:
+  - src/database/schema/**
+
+tools:
+  - name: submit_task
+    maps_to: SubmitTaskUseCase.execute
+    http: POST /v1/tasks
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: ux_ui_designer
+  card: agents/cards/ux-ui-designer.card.json
+
+security:
+  inherits: contracts/security/security.contract.yaml

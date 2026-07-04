@@ -1,0 +1,85 @@
+version: "1.0"
+protocol: agent-to-agent/v1
+
+discovery:
+  cards_directory: agents/cards/
+  orchestrator: finance-orchestrator-agent
+
+agents:
+  - name: finance-orchestrator-agent
+    card: agents/cards/finance-orchestrator.card.json
+    role: router
+    delegates_to:
+      - finance-accounts-agent
+      - finance-health-agent
+      - business-analyst-po
+      - software-architect
+      - ux-ui-designer
+      - backend-developer
+      - frontend-developer
+      - qa-engineer
+      - code-reviewer
+
+  - name: finance-accounts-agent
+    card: agents/cards/finance-accounts.card.json
+    role: domain
+    bounded_context: accounts
+
+  - name: finance-health-agent
+    card: agents/cards/finance-health.card.json
+    role: domain
+    bounded_context: health
+
+  - name: business-analyst-po
+    card: agents/cards/business-analyst-po.card.json
+    role: nucleus
+    category: Planning
+
+  - name: software-architect
+    card: agents/cards/software-architect.card.json
+    role: nucleus
+    category: Planning
+
+  - name: ux-ui-designer
+    card: agents/cards/ux-ui-designer.card.json
+    role: nucleus
+    category: Experience
+
+  - name: backend-developer
+    card: agents/cards/backend-developer.card.json
+    role: nucleus
+    category: Engineering
+
+  - name: frontend-developer
+    card: agents/cards/frontend-developer.card.json
+    role: nucleus
+    category: Engineering
+
+  - name: qa-engineer
+    card: agents/cards/qa-engineer.card.json
+    role: nucleus
+    category: Quality
+
+  - name: code-reviewer
+    card: agents/cards/code-reviewer.card.json
+    role: nucleus
+    category: Quality
+
+messaging:
+  format: json
+  intent_field: intent
+  task_field: description
+  supported_intents:
+    - list_accounts
+    - health_check
+    - submit_task
+    - list_finances
+    - create_finance
+    - get_finance
+    - update_finance
+    - delete_finance
+    - mark_finance_paid
+    - mark_finance_unpaid
+
+security:
+  inherits: contracts/security/security.contract.yaml

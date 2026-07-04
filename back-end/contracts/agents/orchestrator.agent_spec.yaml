@@ -1,0 +1,58 @@
+module: orchestrator
+version: "1.0"
+description: Top-level orchestrator — routes intents to domain agents and task nuclei via LangGraph
+
+bounded_context: orchestration
+
+may_touch:
+  - agents/orchestration/**
+  - agents/tools/**
+  - agents/mcp/**
+  - agents/a2a/**
+  - contracts/tools/tools.contract.yaml
+
+may_not_touch:
+  - src/database/schema/**
+  - src/http/controllers/**
+
+tools:
+  - name: route_intent
+    description: Classify user intent and delegate to domain agent
+  - name: submit_task
+    description: Classify task description and route to responsible nucleus agent
+
+agents:
+  - finance-accounts-agent
+  - finance-health-agent
+  - business-analyst-po
+  - software-architect
+  - ux-ui-designer
+  - backend-developer
+  - frontend-developer
+  - qa-engineer
+  - code-reviewer
+
+nuclei:
+  planning:
+    - business-analyst-po
+    - software-architect
+  experience:
+    - ux-ui-designer
+  engineering:
+    - backend-developer
+    - frontend-developer
+  quality:
+    - qa-engineer
+    - code-reviewer
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  card: agents/cards/finance-orchestrator.card.json
+  classify: agents/orchestration/classify-task.ts
+
+memory:
+  config: agents/memory/config.yaml
+
+rag:
+  manifest: agents/rag/index.manifest.yaml

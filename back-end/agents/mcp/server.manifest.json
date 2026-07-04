@@ -1,0 +1,18 @@
+{
+  "name": "finance-control-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Finance Control API agents",
+  "tools": ["list_accounts", "health_check", "route_intent"],
+  "agents": [
+    "finance-orchestrator-agent",
+    "finance-accounts-agent",
+    "finance-health-agent"
+  ],
+  "contracts": {
+    "tools": "contracts/tools/tools.contract.yaml",
+    "security": "contracts/security/security.contract.yaml",
+    "agents": "contracts/agents/"
+  },
+  "register": "agents/mcp/register-tools.ts",
+  "transport": "stdio"
+}

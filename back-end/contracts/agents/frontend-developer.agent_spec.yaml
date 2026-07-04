@@ -1,0 +1,30 @@
+module: frontend-developer
+version: "1.0"
+description: Engineering nucleus — UI implementation, components, styling
+
+bounded_context: tasks
+
+category: Engineering
+
+may_touch:
+  - agents/orchestration/nodes/nucleus.nodes.ts
+  - agents/orchestration/classify-task.ts
+  - contracts/agents/frontend-developer.agent_spec.yaml
+  - agents/cards/frontend-developer.card.json
+
+may_not_touch:
+  - src/database/schema/**
+
+tools:
+  - name: submit_task
+    maps_to: SubmitTaskUseCase.execute
+    http: POST /v1/tasks
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: frontend_developer
+  card: agents/cards/frontend-developer.card.json
+
+security:
+  inherits: contracts/security/security.contract.yaml

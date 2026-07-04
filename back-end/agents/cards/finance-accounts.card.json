@@ -1,0 +1,19 @@
+{
+  "name": "finance-accounts-agent",
+  "version": "1.0.0",
+  "description": "Domain agent for financial accounts — list, create, update (future)",
+  "url": "http://localhost:3344/v1/accounts",
+  "capabilities": ["list_accounts"],
+  "agent_spec": "contracts/agents/accounts.agent_spec.yaml",
+  "tools_contract": "contracts/tools/tools.contract.yaml",
+  "security_contract": "contracts/security/security.contract.yaml",
+  "authentication": "none",
+  "protocols": ["mcp", "a2a", "http"],
+  "skills": [
+    {
+      "id": "list_accounts",
+      "name": "List Accounts",
+      "description": "Returns active accounts with public UUID ids"
+    }
+  ]
+}

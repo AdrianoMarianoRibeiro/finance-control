@@ -1,0 +1,46 @@
+module: backend-developer
+version: "1.0"
+description: Engineering nucleus — API, database, server-side implementation
+
+bounded_context: tasks
+
+category: Engineering
+
+may_touch:
+  - agents/orchestration/nodes/nucleus.nodes.ts
+  - agents/orchestration/classify-task.ts
+  - src/use-cases/v1/finances/**
+  - src/http/controllers/v1/finances/**
+  - src/database/repositories/finances.repository.ts
+  - src/database/repositories/drizzle/finances.drizzle.repository.ts
+  - src/database/schema/finances.ts
+  - contracts/agents/backend-developer.agent_spec.yaml
+  - agents/cards/backend-developer.card.json
+
+may_not_touch:
+  - src/use-cases/v1/health/**
+
+tools:
+  - name: submit_task
+    maps_to: SubmitTaskUseCase.execute
+    http: POST /v1/tasks
+  - name: list_finances
+    maps_to: ListFinancesUseCase.execute
+    http: GET /v1/finances
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: backend_developer
+  card: agents/cards/backend-developer.card.json
+
+security:
+  inherits: contracts/security/security.contract.yaml
+  rules:
+    - no_balance_in_logs
+    - never_expose_bigint_id
+    - soft_delete_filter_on_lists
+
+schema:
+  conventions: docs/schema-conventions.md
+  helpers: src/database/schema/columns.ts

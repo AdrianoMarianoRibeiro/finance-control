@@ -1,0 +1,30 @@
+module: health
+version: "1.0"
+description: Agent contract for health checks and infrastructure probes
+
+bounded_context: health
+
+may_touch:
+  - src/use-cases/v1/health/**
+  - src/http/controllers/v1/health/**
+  - src/database/drizzle.health.indicator.ts
+
+may_not_touch:
+  - src/use-cases/v1/accounts/**
+  - src/database/schema/**
+
+tools:
+  - name: health_check
+    maps_to: CheckHealthUseCase.execute
+    http: GET /v1/health
+
+security:
+  inherits: contracts/security/security.contract.yaml
+  rules:
+    - no_secrets_in_health_response
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: health_agent
+  card: agents/cards/finance-health.card.json

@@ -1,0 +1,34 @@
+{
+  "name": "finance-orchestrator-agent",
+  "version": "1.0.0",
+  "description": "Top-level orchestrator — LangGraph routes intents to domain agents and task nuclei",
+  "capabilities": [
+    "route_intent",
+    "submit_task",
+    "list_accounts",
+    "health_check",
+    "list_finances"
+  ],
+  "agent_spec": "contracts/agents/orchestrator.agent_spec.yaml",
+  "tools_contract": "contracts/tools/tools.contract.yaml",
+  "security_contract": "contracts/security/security.contract.yaml",
+  "protocols": ["mcp", "a2a", "langgraph"],
+  "sub_agents": [
+    "finance-accounts-agent",
+    "finance-health-agent",
+    "business-analyst-po",
+    "software-architect",
+    "ux-ui-designer",
+    "backend-developer",
+    "frontend-developer",
+    "qa-engineer",
+    "code-reviewer"
+  ],
+  "orchestration": {
+    "framework": "langgraph",
+    "entry": "agents/orchestration/graph.ts",
+    "classify": "agents/orchestration/classify-task.ts",
+    "memory": "agents/memory/config.yaml",
+    "rag": "agents/rag/index.manifest.yaml"
+  }
+}

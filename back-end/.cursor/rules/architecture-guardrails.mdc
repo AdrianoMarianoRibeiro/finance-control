@@ -1,0 +1,35 @@
+---
+description: Clean Architecture guardrails — Admin EID pattern + agent-native contracts
+globs: "src/**/*"
+alwaysApply: true
+---
+
+# Architecture guardrails
+
+Read layer AGENTS.md: `src/http/`, `src/use-cases/`, `src/database/`, `src/common/`.
+
+## Layers (obrigatório)
+
+- `src/http/` — controllers, schemas, pipes (adaptadores)
+- `src/use-cases/` — orquestração de negócio
+- `src/database/` — contratos + impl Drizzle + schema
+- `src/common/` — env, Hermes events, auth (futuro)
+
+## Regras
+
+- Composition roots: `http/http.module.ts`, `database/database.module.ts`
+- Use cases injetam **contratos abstratos** — nunca Drizzle direto
+- Repositório: abstract em `database/repositories/` + impl em `drizzle/`
+- Mappers em `use-cases/mappers/v1/`
+- Ler `contracts/agents/*.agent_spec.yaml` antes de editar domínio
+- BDD em `test/bdd/features/`
+- Eventos cross-module via Hermes — sem import entre domínios
+- Max ~150 linhas por use case (evitar god classes)
+- Nunca expor bigint `id` — uuid v7 como `id` no JSON
+- Soft delete: `activeOnly()` em listagens
+
+## Proibido
+
+- `src/modules/` ou `src/platform/` (legado)
+- God classes
+- SQL fora de `database/repositories/drizzle/`

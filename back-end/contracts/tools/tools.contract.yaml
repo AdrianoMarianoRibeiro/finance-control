@@ -1,0 +1,170 @@
+version: "1.0"
+name: finance-control-tools-contract
+
+tools:
+  - name: list_accounts
+    description: List all financial accounts with balances
+    agent: finance-accounts-agent
+    input_schema:
+      type: object
+      properties: {}
+    output_schema:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, name, type, currency, balance]
+            properties:
+              id:
+                type: string
+                format: uuid
+              name:
+                type: string
+              type:
+                type: string
+              currency:
+                type: string
+              balance:
+                type: string
+    implementation: agents/tools/list-accounts.tool.ts
+    use_case: ListAccountsUseCase.execute
+    http_mapping:
+      method: GET
+      path: /v1/accounts
+
+  - name: health_check
+    description: Check API and database health
+    agent: finance-health-agent
+    input_schema:
+      type: object
+      properties: {}
+    output_schema:
+      type: object
+      properties:
+        status:
+          type: string
+    implementation: agents/tools/health-check.tool.ts
+    use_case: CheckHealthUseCase.execute
+    http_mapping:
+      method: GET
+      path: /v1/health
+
+  - name: submit_task
+    description: Submit task description for classification and agent routing
+    agent: finance-orchestrator-agent
+    input_schema:
+      type: object
+      required: [description]
+      properties:
+        description:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    output_schema:
+      type: object
+      required: [description, assigned_agent, category, routing]
+      properties:
+        description:
+          type: string
+        assigned_agent:
+          type: string
+        category:
+          type: string
+        routing:
+          type: object
+    implementation: agents/tools/submit-task.tool.ts
+    use_case: SubmitTaskUseCase.execute
+    http_mapping:
+      method: POST
+      path: /v1/tasks
+
+  - name: list_finances
+    description: List all active finance entries
+    agent: backend-developer
+    input_schema:
+      type: object
+      properties: {}
+    output_schema:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - description
+              - amount
+              - due_date
+              - repeat_type
+              - total_to_pay
+              - balance_to_pay
+              - is_paid
+            properties:
+              id:
+                type: string
+                format: uuid
+              description:
+                type: string
+              amount:
+                type: string
+              due_date:
+                type: string
+              repeat_type:
+                type: string
+                enum: [none, fixed, forever]
+              repeat_count:
+                type: integer
+                nullable: true
+              total_to_pay:
+                type: string
+              balance_to_pay:
+                type: string
+              is_paid:
+                type: boolean
+              paid_at:
+                type: string
+                nullable: true
+    implementation: agents/tools/list-finances.tool.ts
+    use_case: ListFinancesUseCase.execute
+    http_mapping:
+      method: GET
+      path: /v1/finances
+
+  - name: route_intent
+    description: Route natural language intent to the correct domain agent
+    agent: finance-orchestrator-agent
+    input_schema:
+      type: object
+      required: [intent]
+      properties:
+        intent:
+          type: string
+          enum:
+            - list_accounts
+            - health_check
+            - submit_task
+            - list_finances
+            - create_finance
+            - get_finance
+            - update_finance
+            - delete_finance
+            - mark_finance_paid
+            - mark_finance_unpaid
+        taskDescription:
+          type: string
+    implementation: agents/orchestration/graph.ts
+
+mcp:
+  server_manifest: agents/mcp/server.manifest.json
+  register: agents/mcp/register-tools.ts
+  transport: stdio
+
+a2a:
+  protocol: agent-to-agent/v1
+  cards_directory: agents/cards/
+  protocol_spec: agents/a2a/protocol.yaml

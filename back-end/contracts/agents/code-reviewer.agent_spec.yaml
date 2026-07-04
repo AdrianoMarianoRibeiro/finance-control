@@ -1,0 +1,30 @@
+module: code-reviewer
+version: "1.0"
+description: Quality nucleus — code review, refactoring, quality gates
+
+bounded_context: tasks
+
+category: Quality
+
+may_touch:
+  - agents/orchestration/nodes/nucleus.nodes.ts
+  - agents/orchestration/classify-task.ts
+  - contracts/agents/code-reviewer.agent_spec.yaml
+  - agents/cards/code-reviewer.card.json
+
+may_not_touch:
+  - src/database/schema/**
+
+tools:
+  - name: submit_task
+    maps_to: SubmitTaskUseCase.execute
+    http: POST /v1/tasks
+
+orchestration:
+  framework: langgraph
+  entry: agents/orchestration/graph.ts
+  node: code_reviewer
+  card: agents/cards/code-reviewer.card.json
+
+security:
+  inherits: contracts/security/security.contract.yaml

@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Finance Control API — Accounts
+  version: 1.0.0
+paths:
+  /v1/accounts:
+    get:
+      summary: List accounts
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          description: Public identifier (UUID v7). Internal bigint id is never exposed.
+                        name: { type: string }
+                        type: { type: string }
+                        currency: { type: string }
+                        balance: { type: string }

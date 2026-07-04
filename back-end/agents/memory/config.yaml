@@ -1,0 +1,30 @@
+version: "1.0"
+
+# Agent memory configuration — session + long-term hooks
+
+session:
+  provider: in_memory
+  ttl_seconds: 3600
+  keys:
+    - last_intent
+    - last_accounts_count
+    - conversation_turns
+
+long_term:
+  enabled: false
+  provider: none
+  note: Enable vector store when RAG memory is required
+
+agents:
+  finance-orchestrator-agent:
+    session_keys: [last_intent, conversation_turns]
+  finance-accounts-agent:
+    session_keys: [last_accounts_count]
+  finance-health-agent:
+    session_keys: []
+
+persistence:
+  forbidden_fields:
+    - balance
+    - password
+    - token

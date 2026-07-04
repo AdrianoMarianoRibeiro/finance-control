@@ -1,0 +1,14 @@
+---
+description: Security contract enforcement for agents
+globs: "**/*"
+alwaysApply: true
+---
+
+# Security guardrails
+
+Follow `contracts/security/security.contract.yaml`:
+
+- Never log balance, tokens, or secrets
+- Never commit `.env` or credentials
+- Never weaken or delete tests to make CI pass
+- Production deploys must run `pnpm db:migrate`

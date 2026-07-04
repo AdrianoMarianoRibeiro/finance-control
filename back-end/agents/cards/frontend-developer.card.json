@@ -1,0 +1,20 @@
+{
+  "name": "frontend-developer",
+  "version": "1.0.0",
+  "description": "Engineering nucleus — UI implementation, components, styling",
+  "url": "http://localhost:3344/v1/tasks",
+  "category": "Engineering",
+  "capabilities": ["submit_task", "ui_implementation", "components"],
+  "agent_spec": "contracts/agents/frontend-developer.agent_spec.yaml",
+  "tools_contract": "contracts/tools/tools.contract.yaml",
+  "security_contract": "contracts/security/security.contract.yaml",
+  "authentication": "none",
+  "protocols": ["mcp", "a2a", "http"],
+  "skills": [
+    {
+      "id": "frontend_implementation",
+      "name": "Frontend Implementation",
+      "description": "Build UI components and client-side features"
+    }
+  ]
+}
